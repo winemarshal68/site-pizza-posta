@@ -567,8 +567,10 @@ const TZ = 'Europe/Madrid';
 const $ = (s, r = document) => r.querySelector(s);
 const calma = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.webdriver;
 
-/* ---------- data: official Bodegón carta, Dec 2026 ---------- */
-const CARTA = {
+/* ---------- data: the carta comes LIVE from TablaVista (api-menu, same feed as the QR carta and the TPV).
+   This copy is only the offline fallback and the source of photos/½ flags. ---------- */
+const MENU_FEED = 'https://api-menu.nexogrx.es/menu/pizza-posta/all';
+let CARTA = {
   pizzas: [
     { n: 'Fainá (porción)', p: 3, d: 'para poner encima de tu porción', en: 'chickpea flatbread; lay it on top of your slice', img: 'faina-700' },
     { n: 'Margarita', p: 20, d: 'salsa de tomate, mozzarella, albahaca', en: 'tomato sauce, mozzarella, basil', half: true },
@@ -805,6 +807,26 @@ $('#lista').addEventListener('pointermove', e => {
 });
 $('#lista').addEventListener('pointerleave', () => pv.classList.remove('on'));
 
+async function cartaEnVivo() {
+  try {
+    const r = await fetch(MENU_FEED, { cache: 'no-store' });
+    if (!r.ok) return;
+    const d = await r.json();
+    const cats = d.food_categories || [];
+    const local = {}; Object.values(CARTA).flat().forEach(it => { local[it.n.toLowerCase()] = it; });
+    const next = { pizzas: [], platos: [], postres: [] };
+    cats.forEach(c => {
+      const key = /pizza/i.test(c.name) ? 'pizzas' : /postre/i.test(c.name) ? 'postres' : 'platos';
+      (c.items || []).filter(i => i.in_stock !== false && i.price_eur != null).forEach(i => {
+        const loc = local[i.name.toLowerCase()] || {};
+        next[key].push({ n: i.name, p: i.price_eur, d: i.description || loc.d, en: i.descriptionEn || loc.en || i.nameEn, img: loc.img, half: loc.half });
+      });
+    });
+    if (!next.pizzas.length && !next.platos.length) return;
+    CARTA = next; renderCarta();
+  } catch {}
+}
+
 /* ---------- comen dos + mitad y mitad ---------- */
 let cabezas = 2;
 function renderCuantos() { $('#cabezas').textContent = cabezas; $('#resultado').innerHTML = t().resultado(cabezas, Math.ceil(cabezas / 2)); }
@@ -885,6 +907,7 @@ if (calma || !('IntersectionObserver' in window)) reveal.forEach(el => el.classL
 else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' }); reveal.forEach(el => io.observe(el)); }
 
 /* ---------- boot ---------- */
+cartaEnVivo();
 document.querySelectorAll('svg[data-anat]').forEach(s => s.innerHTML = $('#anatomia').innerHTML);
 applyLang(); onScroll(); galProg();
 const portada = $('#portada');
