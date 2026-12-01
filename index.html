@@ -908,6 +908,9 @@ else { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isInter
 
 /* ---------- boot ---------- */
 cartaEnVivo();
+// A table QR (TablaVista «Carteles QR») opens this site with ?mesa=<table>: land on the carta.
+const qs = new URLSearchParams(location.search);
+if (qs.has('mesa') || qs.has('carta')) requestAnimationFrame(() => document.getElementById('carta')?.scrollIntoView({ behavior: 'instant', block: 'start' }));
 document.querySelectorAll('svg[data-anat]').forEach(s => s.innerHTML = $('#anatomia').innerHTML);
 applyLang(); onScroll(); galProg();
 const portada = $('#portada');
