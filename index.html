@@ -13,7 +13,7 @@
 <link rel="icon" href="/images/logo.png">
 <link rel="preload" href="/assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/images/salon-1200.webp" as="image" imagesrcset="/images/salon-700.webp 700w, /images/salon-1200.webp 1152w" imagesizes="100vw">
+<link rel="preload" href="/images/salon-1200.webp" as="image" imagesrcset="/images/salon-700.webp 700w, /images/salon-1200.webp 978w" imagesizes="100vw">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Pizza Posta","alternateName":"Pizza Posta Bodegón","servesCuisine":["Argentina","Pizza"],"priceRange":"€€","telephone":"+34686215474","email":"info@pizzaposta.com","address":{"@type":"PostalAddress","streetAddress":"Calle de Embajadores, 24","postalCode":"28012","addressLocality":"Madrid","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":40.409392,"longitude":-3.7058932},"acceptsReservations":"https://admin.nexogrx.es/r/posta","sameAs":["https://www.instagram.com/pizzaposta/"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"19:30","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"13:15","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"19:15","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"13:00","closes":"16:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"19:15","closes":"23:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"13:00","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"19:30","closes":"23:30"}]}
 </script>
@@ -64,6 +64,9 @@ h2{font-size:clamp(2.6rem,6vw,5rem)}
 .nav a:hover,.nav a[aria-current="true"]{color:var(--hueso)}
 .nav a:hover::after,.nav a[aria-current="true"]::after{transform:scaleX(1)}
 .enlaces{display:contents}
+.ig{display:grid;place-items:center;width:36px;height:36px;color:var(--hueso-2)}
+.ig svg{width:20px;height:20px}
+.ig:hover{color:var(--lampara)}
 .idioma{display:flex;gap:2px}
 .idioma button{background:none;border:0;padding:6px 6px;font-family:var(--display);font-weight:600;letter-spacing:.14em;font-size:.82rem;color:var(--hueso-3);min-height:32px}
 .idioma button[aria-pressed="true"]{color:var(--hueso)}
@@ -97,8 +100,8 @@ h2{font-size:clamp(2.6rem,6vw,5rem)}
 
 @media (min-width:900px){
   .portada{background:var(--noche)}
-  .portada img{left:auto;right:0;width:min(52vw,calc(100svh * .5625 * 1.15));height:100%;object-position:50% 50%}
-  .portada::after{background:linear-gradient(90deg,var(--noche) 0%,var(--noche) calc(100% - min(52vw,calc(100svh * .5625 * 1.15))),rgba(15,13,11,.55) calc(100% - min(52vw,calc(100svh * .5625 * 1.15)) + 1px),rgba(15,13,11,0) calc(100% - min(52vw,calc(100svh * .5625 * 1.15)) + 160px)),linear-gradient(180deg,rgba(15,13,11,.5),transparent 18%)}
+  .portada img{left:auto;right:0;width:min(50vw,calc(100svh * .746));height:100%;object-position:50% 50%}
+  .portada::after{background:linear-gradient(90deg,var(--noche) 0%,var(--noche) calc(100% - min(50vw,calc(100svh * .746))),rgba(15,13,11,.55) calc(100% - min(50vw,calc(100svh * .746)) + 1px),rgba(15,13,11,0) calc(100% - min(50vw,calc(100svh * .746)) + 160px)),linear-gradient(180deg,rgba(15,13,11,.5),transparent 18%)}
   .portada-texto{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
   .portada-texto>*{max-width:min(40vw,560px)}
   .bajar{right:auto;left:max(var(--g),calc((100vw - 1320px) / 2 + var(--g)))}
@@ -306,6 +309,7 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
   <symbol id="i-atras" viewBox="0 0 24 24"><path d="M21 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
@@ -319,6 +323,7 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
         <a href="#bodegon" data-i18n="nBodegon">El bodegón</a>
         <a href="#visita" data-i18n="nVisita">Visitanos</a>
       </span>
+      <a class="ig" href="https://www.instagram.com/pizzaposta" target="_blank" rel="noopener" aria-label="Instagram @pizzaposta"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
       <div class="idioma" role="group" aria-label="Idioma / Language">
         <button type="button" data-lang="es" aria-pressed="true">ES</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -331,7 +336,7 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
 
 <main id="arriba">
 <div class="portada" id="portada">
-  <img src="/images/salon-1200.webp" srcset="/images/salon-700.webp 700w, /images/salon-1200.webp 1152w" sizes="100vw" width="1152" height="2048" alt="El salón de Pizza Posta de noche: madera oscura, lámparas en las mesas y la cocina al fondo" data-i18n-alt="altPortada" fetchpriority="high">
+  <img src="/images/salon-1200.webp" srcset="/images/salon-700.webp 700w, /images/salon-1200.webp 978w" sizes="100vw" width="978" height="1311" alt="El salón de Pizza Posta de noche: madera oscura, lámparas en las mesas y la cocina al fondo" data-i18n-alt="altPortada" fetchpriority="high">
   <div class="wrap portada-texto">
     <h1 class="entra"><span>Pizza</span><span>Posta</span></h1>
     <p class="entra" data-i18n="portadaP">Pizza al molde como en Argentina, fainá y cocina de bodegón. Desde 2019 en Lavapiés; ahora en Embajadores 24.</p>
@@ -464,7 +469,7 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
     </div>
   </div>
   <div class="galeria" id="galeria" tabindex="0" aria-label="Fotos del bodegón" data-i18n-aria="ariaGal">
-    <figure><img src="/images/sala-600.webp" width="600" height="800" alt="Mesas con lámparas encendidas en el bodegón" data-i18n-alt="altSala" loading="lazy"><figcaption data-i18n="g1">El salón, a las nueve.</figcaption></figure>
+    <figure><img src="/images/boniato-600.webp" width="600" height="800" alt="Boniato asado con queso azul, nueces y cebollino" data-i18n-alt="altBoniato" loading="lazy"><figcaption data-i18n="g1">Boniato, queso azul y nueces.</figcaption></figure>
     <figure><img src="/images/palas-1200.webp" width="1200" height="900" alt="Palas de madera colgadas bajo el cartel de Pizza Posta" data-i18n-alt="altPalas" loading="lazy"><figcaption data-i18n="g2">Las palas, bajo el cartel.</figcaption></figure>
     <figure><img src="/images/burrata-600.webp" width="600" height="800" alt="Burrata con tomates quemados y focaccia en un plato del bodegón" data-i18n-alt="altBurrata" loading="lazy"><figcaption data-i18n="g3">Burrata, tomates quemados, focaccia.</figcaption></figure>
     <figure><img src="/images/mortadela-1200.webp" width="1200" height="900" alt="Pizza de mortadela con rúcula" data-i18n-alt="altMortadela" loading="lazy"><figcaption data-i18n="g4">Mortadela, stracciatella y rúcula.</figcaption></figure>
@@ -536,7 +541,7 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
       <ul class="contacto">
         <li><a href="tel:+34686215474"><span data-i18n="tel">Teléfono</span><span>686 21 54 74</span></a></li>
         <li><a href="mailto:info@pizzaposta.com"><span>Email</span><span>info@pizzaposta.com</span></a></li>
-        <li><a href="https://www.instagram.com/pizzaposta/" target="_blank" rel="noopener"><span>Instagram</span><span>@pizzaposta</span></a></li>
+        <li><a href="https://www.instagram.com/pizzaposta" target="_blank" rel="noopener"><span>Instagram</span><span>@pizzaposta</span></a></li>
       </ul>
       <p style="font-size:.92rem" data-i18n-html="mercado">También en el <strong>Mercado de Antón Martín</strong> (Santa Isabel 5, puesto 7), con porciones al paso.</p>
     </div>
@@ -547,6 +552,7 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
 <footer>
   <div class="wrap pie">
     <img src="/images/logo.png" alt="Pizza Posta" width="400" height="391" loading="lazy">
+    <a class="enlace" href="https://www.instagram.com/pizzaposta" target="_blank" rel="noopener"><svg aria-hidden="true" style="width:18px;height:18px"><use href="#i-ig"/></svg>@pizzaposta</a>
     <span><span data-i18n="reservasCon">Reservas con</span> <a href="https://admin.nexogrx.es/r/posta">TablaVista</a> · © Pizza Posta</span>
   </div>
 </footer>
@@ -618,7 +624,7 @@ const EN = {
   bo1:'It began as staff lunch in the <strong>Pum Pum</strong> bakery in Lavapiés: <strong>Papo Kling</strong>, from Argentina, baked pan pizzas for his team, and the neighbourhood started asking for them. In 2019 it opened on Calle Amparo, with one long table and a queue at the door.',
   bo2:'Today it is a bodegón at Embajadores 24: wood, low lamps, an open kitchen, and what Argentina eats when it isn’t eating pizza. Milanesa a la napolitana, sweetbreads, osso buco cannelloni, house sorrentinos, flan.',
   altSala:'Tables with lit lamps in the bodegón', altPalas:'Wooden peels hanging under the Pizza Posta sign', altBurrata:'Burrata with charred tomatoes and focaccia', altMortadela:'Mortadella pizza with rocket', altBarra:'The bar and its beer tap', altQueso:'A slice lifted, the cheese stretching', altPosta:'A slice of the Posta pizza, portobello and truffle', altTira:'Tiramisu',
-  g1:'The room at nine.', g2:'The peels, under the sign.', g3:'Burrata, charred tomatoes, focaccia.', g4:'Mortadella, stracciatella and rocket.', g5:'The bar.', g6:'The first slice.', g7:'The Posta: portobello, yolk, truffle.',
+  g1:'Sweet potato, blue cheese and walnuts.', altBoniato:'Roast sweet potato with blue cheese, walnuts and chives', g2:'The peels, under the sign.', g3:'Burrata, charred tomatoes, focaccia.', g4:'Mortadella, stracciatella and rocket.', g5:'The bar.', g6:'The first slice.', g7:'The Posta: portobello, yolk, truffle.',
   pr1:'Guía Repsol Solete', pr2:'4.6 on Google', ariaNav:'Sections', ariaGal:'Photos of the bodegón', pr1s:'Recommended by Irene Escolar.', pr2s:'From 2,153 reviews.', pr3:'In the press',
   reT:'Your table', reP:'Choose how many, the day and the time. The times come live from the bodegón’s booking book; you finish in a minute with your name and phone.', altBufala:'Búfala pizza with burrata, pesto and basil',
   cuantos:'Guests', cuando:'Day', aQueHora:'Time', enVivo:'Live', confirmar:'Confirm on TablaVista', pie:'More than six?', pieLink:'Ask for a group table', pie2:'Bookings handled by TablaVista.',
