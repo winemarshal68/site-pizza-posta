@@ -101,11 +101,9 @@ h2{font-size:clamp(2.6rem,6vw,5rem)}
   .portada::after{background:linear-gradient(90deg,var(--noche) 0%,var(--noche) calc(100% - min(52vw,calc(100svh * .5625 * 1.15))),rgba(15,13,11,.55) calc(100% - min(52vw,calc(100svh * .5625 * 1.15)) + 1px),rgba(15,13,11,0) calc(100% - min(52vw,calc(100svh * .5625 * 1.15)) + 160px)),linear-gradient(180deg,rgba(15,13,11,.5),transparent 18%)}
   .portada-texto{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
   .portada-texto>*{max-width:min(40vw,560px)}
-  .bajar{right:auto;left:var(--g)}
+  .bajar{right:auto;left:max(var(--g),calc((100vw - 1320px) / 2 + var(--g)))}
 }
 /* ---------- reveal on scroll ---------- */
-.js .revela{opacity:0;transform:translateY(24px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
-.js .revela.visto{opacity:1;transform:none}
 .js .descubre{clip-path:inset(12% 0 12% 0)}
 .js .descubre img{transform:scale(1.12)}
 .descubre,.descubre img{transition:clip-path 1.6s var(--ease),transform 1.8s var(--ease)}
@@ -194,7 +192,7 @@ section{padding:clamp(96px,13vw,180px) 0}
 .mitad-total b{color:var(--hueso);font-weight:700}
 .contador{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .paso-n{display:inline-flex;align-items:center;border:1px solid rgba(236,229,216,.3)}
-.paso-n button{width:44px;height:44px;border:0;background:transparent;font-size:1.2rem}
+.paso-n button{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center}
 .paso-n button:hover{background:var(--noche-3)}
 .paso-n output{min-width:36px;text-align:center;font-family:var(--display);font-weight:700;font-size:1.4rem}
 .contador-res{font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:1.15rem;color:var(--hueso-2)}
@@ -391,12 +389,12 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
       <g class="trazo" style="--l:90" fill="none" stroke="#8a6a3a" stroke-width="1.4"><ellipse cx="150" cy="180" rx="14" ry="9"/><ellipse cx="205" cy="160" rx="9" ry="6"/><ellipse cx="260" cy="192" rx="17" ry="10"/><ellipse cx="330" cy="166" rx="12" ry="8"/><ellipse cx="392" cy="194" rx="10" ry="7"/><ellipse cx="440" cy="162" rx="15" ry="9"/><ellipse cx="505" cy="186" rx="11" ry="8"/><ellipse cx="300" cy="196" rx="8" ry="5"/><ellipse cx="190" cy="196" rx="9" ry="5"/><ellipse cx="470" cy="196" rx="8" ry="5"/></g>
       <path class="trazo" style="--l:520" d="M100 134 C150 126 200 130 260 126 S380 130 440 126 S520 130 540 134" fill="none" stroke="#b5533c" stroke-width="4" stroke-linecap="round"/>
       <path class="trazo" style="--l:640" d="M80 130 C96 110 120 114 140 108 C170 100 196 114 226 106 C262 98 290 112 322 104 C356 96 384 112 414 104 C446 96 476 110 506 106 C532 102 552 114 566 134 C570 146 574 160 572 172" fill="none" stroke="#ece5d8" stroke-width="3.5" stroke-linecap="round"/>
-      <g class="rotulo" font-family="Hanken Grotesk, sans-serif" font-size="19" fill="#bcb1a0" letter-spacing=".3">
+      <g class="rotulo" font-family="Hanken Grotesk, sans-serif" font-size="22" fill="#bcb1a0">
         <text x="330" y="40" data-i18n="an1">Mozzarella hasta el borde</text><path d="M420 48 L362 100" stroke="#8a8072" stroke-width="1"/>
         <text x="40" y="40" data-i18n="an2">Salsa de tomate</text><path d="M100 48 L150 124" stroke="#8a8072" stroke-width="1"/>
         <text x="40" y="282" data-i18n="an3">El molde</text><path d="M66 266 L76 248" stroke="#8a8072" stroke-width="1"/>
         <text x="200" y="282" data-i18n="an4">Masa alta: dos días de fermentación</text><path d="M330 266 L320 212" stroke="#8a8072" stroke-width="1"/>
-        <text x="586" y="232" text-anchor="end" fill="#d3a25a" data-i18n="an5">borde tostado</text><path d="M580 218 L572 180" stroke="#8a8072" stroke-width="1"/>
+        <text x="636" y="80" text-anchor="end" fill="#d3a25a" data-i18n="an5">borde tostado</text><path d="M604 88 L576 166" stroke="#8a8072" stroke-width="1"/>
       </g>
     </symbol>
   </defs></svg>
@@ -444,7 +442,7 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
           <h3 data-i18n="cuT">¿Cuántas pido?</h3>
           <p data-i18n="cuP">Cada pizza es para dos.</p>
           <div class="contador">
-            <div class="paso-n"><button type="button" id="menos" aria-label="Uno menos">−</button><output id="cabezas" aria-live="polite">2</output><button type="button" id="mas" aria-label="Uno más">+</button></div>
+            <div class="paso-n"><button type="button" id="menos" aria-label="Uno menos"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><output id="cabezas" aria-live="polite">2</output><button type="button" id="mas" aria-label="Uno más"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
             <div class="contador-res" id="resultado"></div>
           </div>
         </div>
@@ -481,7 +479,7 @@ footer{padding:64px 0 calc(48px + env(safe-area-inset-bottom));border-top:1px so
     </div>
     <div class="pruebas revela">
       <div><b data-i18n="pr1">Solete Guía Repsol</b><span data-i18n="pr1s">Recomendada por Irene Escolar.</span></div>
-      <div><b data-i18n="pr2">4,6 en Google</b><span data-i18n="pr2s">Sobre 2.153 reseñas.</span><q>The fugazzeta is the move: thick, cheesy, and worth the queue.</q></div>
+      <div><b data-i18n="pr2">4,6 en Google</b><span data-i18n="pr2s">Sobre 2.153 reseñas.</span></div>
       <div><b data-i18n="pr3">En la prensa</b><span>Condé Nast Traveler · Time Out Madrid · La Nación</span></div>
     </div>
   </div>
@@ -782,7 +780,7 @@ $('#lista').addEventListener('pointermove', e => {
   if (!li) { pv.classList.remove('on'); return; }
   const src = `/images/${li.dataset.img}.webp`;
   if (!pv.firstElementChild.src.endsWith(src)) pv.firstElementChild.src = src;
-  tx = Math.min(e.clientX + 32, innerWidth - 300); ty = Math.max(12, Math.min(e.clientY - 180, innerHeight - 370));
+  const row = li.getBoundingClientRect(); tx = Math.min(e.clientX + 32, innerWidth - 300); ty = row.bottom + 8 + 350 < innerHeight ? row.bottom + 8 : Math.max(12, row.top - 358);
   if (!pv.classList.contains('on')) { px = tx; py = ty; pv.classList.add('on'); }
   if (!pvRaf) pvRaf = requestAnimationFrame(follow);
 });
