@@ -18,9 +18,15 @@ jobs:
         env:
           SITE_ORIGIN: https://site-pizza-posta.pages.dev
 
+      - name: Collect public files (never ship PRODUCT.md, .impeccable/, briefs)
+        run: |
+          mkdir -p dist
+          cp -R index.html robots.txt sitemap.xml _headers _redirects images assets dist/ 2>/dev/null || true
+          ls -la dist
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=site-pizza-posta --branch=main
+          command: pages deploy dist --project-name=site-pizza-posta --branch=main
