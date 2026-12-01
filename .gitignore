@@ -6,3 +6,7 @@ output/
 .env.local
 *.log
 .nexo-create-state.json
+.impeccable/review/
+.impeccable/mocks/
+.wrangler/
+dist/
