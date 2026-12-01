@@ -1,7 +1,7 @@
 // Same-origin, read-only proxy to TablaVista's public availability for Pizza Posta.
 // The admin does not send CORS headers, so the page asks this function instead.
 const ADMIN = "https://admin.nexogrx.es";
-const SLUG = "posta";
+const SLUG = "pizza-posta";
 
 export async function onRequestGet({ request }) {
   const q = new URL(request.url).searchParams;
