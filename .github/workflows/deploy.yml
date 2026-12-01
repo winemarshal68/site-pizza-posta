@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
 
+env:
+  # ONE CARTA, EVERY SURFACE (Marshal, 2026-12-01): the venue's TablaVista slug (= Restaurant.slug, the
+  # api-menu slug). The deploy goes RED unless the live carta answers.
+  TABLAVISTA_SLUG: "pizza-posta"
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -34,3 +39,26 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=site-pizza-posta --branch=main
+
+      # The website, table QR and TPV read ONE live TablaVista carta from api-menu, which 404s while the
+      # venue's carta is unpublished or the slug is wrong. A site with a 404 carta is not done.
+      - name: Check the live TablaVista carta
+        run: |
+          set -euo pipefail
+          slug="${TABLAVISTA_SLUG}"
+          if [ -z "${slug}" ]; then
+            echo "::notice::TABLAVISTA_SLUG is empty — not a venue site, live-carta check skipped."
+            exit 0
+          fi
+          url="https://api-menu.nexogrx.es/menu/${slug}/food"
+          code=000; items=0
+          for attempt in 1 2 3 4 5 6; do
+            code="$(curl -sS -o carta.json -w '%{http_code}' --max-time 15 "${url}" || echo 000)"
+            if [ "${code}" = "200" ]; then
+              items="$(jq '[.categories[]?.items[]?] | length' carta.json 2>/dev/null || echo 0)"
+              if [ "${items}" -ge 1 ]; then echo "Live carta OK: ${url} -> 200, ${items} items"; exit 0; fi
+            fi
+            [ "${attempt}" -lt 6 ] && sleep 10
+          done
+          echo "::error::Carta not live for '${slug}': ${url} -> HTTP ${code}, ${items} items. Publish the venue's carta in TablaVista and check TABLAVISTA_SLUG equals Restaurant.slug."
+          exit 1
