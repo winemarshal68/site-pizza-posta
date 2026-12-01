@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Pizza Posta Bodegón",
+  "extensions": {
+    "colorMeta": {
+      "noche": { "role": "neutral", "displayName": "Night", "tonalRamp": ["#0a0907", "#0f0d0b", "#171410", "#221d17", "#3a3229", "#5a4f42", "#8a8072", "#bcb1a0"] },
+      "noche-2": { "role": "neutral", "displayName": "Night Panel", "tonalRamp": ["#0f0d0b", "#171410", "#221d17", "#2e2820", "#3a3229", "#5a4f42", "#8a8072", "#bcb1a0"] },
+      "noche-3": { "role": "neutral", "displayName": "Night Raised", "tonalRamp": ["#171410", "#221d17", "#2e2820", "#3a3229", "#5a4f42", "#8a8072", "#bcb1a0", "#ece5d8"] },
+      "hueso": { "role": "neutral", "displayName": "Bone", "tonalRamp": ["#3a3229", "#5a4f42", "#8a8072", "#a89d8c", "#bcb1a0", "#d6cdbd", "#ece5d8", "#f7f3ec"] },
+      "hueso-2": { "role": "neutral", "displayName": "Bone Dim", "tonalRamp": ["#3a3229", "#5a4f42", "#8a8072", "#a89d8c", "#bcb1a0", "#d6cdbd", "#ece5d8", "#f7f3ec"] },
+      "hueso-3": { "role": "neutral", "displayName": "Bone Ash", "tonalRamp": ["#221d17", "#3a3229", "#5a4f42", "#72695c", "#8a8072", "#a89d8c", "#bcb1a0", "#ece5d8"] },
+      "linea": { "role": "neutral", "displayName": "Hairline", "canonical": "rgba(236,229,216,.14)", "tonalRamp": ["rgba(236,229,216,.06)", "rgba(236,229,216,.1)", "rgba(236,229,216,.14)", "rgba(236,229,216,.2)", "rgba(236,229,216,.3)", "rgba(236,229,216,.4)", "rgba(236,229,216,.55)", "rgba(236,229,216,.7)"] },
+      "lampara": { "role": "primary", "displayName": "Lamp Amber", "tonalRamp": ["#3d2a10", "#5e4119", "#845c25", "#ab7a3a", "#d3a25a", "#e0bb83", "#ecd4ad", "#f7ecda"] },
+      "papel": { "role": "neutral", "displayName": "House Paper", "tonalRamp": ["#5b5347", "#8a8072", "#bcb1a0", "#d8cfbf", "#e7e0d2", "#f3eee4", "#f6f2ea", "#fbf9f5"] },
+      "tinta": { "role": "neutral", "displayName": "Ink", "tonalRamp": ["#0a0907", "#16130f", "#2b261f", "#403930", "#5b5347", "#7a7163", "#a39a8b", "#cfc7b8"] },
+      "tinta-2": { "role": "neutral", "displayName": "Ink Soft", "tonalRamp": ["#16130f", "#2b261f", "#403930", "#5b5347", "#5f574a", "#7a7163", "#a39a8b", "#cfc7b8"] },
+      "plato": { "role": "secondary", "displayName": "Plate Navy", "tonalRamp": ["#0d1426", "#16223f", "#22325a", "#33477a", "#4c6299", "#7286b5", "#a3b1d2", "#d6dcec"] },
+      "abierto": { "role": "state", "displayName": "Open Green", "tonalRamp": ["#173323", "#24503a", "#356f51", "#4a9068", "#5fb07e", "#86c69e", "#b2dbc1", "#dff0e5"] },
+      "en-vivo": { "role": "state", "displayName": "Live Green", "tonalRamp": ["#122a1c", "#1d4530", "#2b6343", "#3d8a5c", "#56a576", "#80bf98", "#b0d9bf", "#e0f0e6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero line only, one word per line, max 11ch." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "statement": { "displayName": "Statement", "purpose": "The single intro line, sentence case, Bone Ash with bolded words in Bone." },
+      "title": { "displayName": "Title", "purpose": "Story steps; 1.7rem for side blocks beside the carta." },
+      "menu-item": { "displayName": "Menu Item", "purpose": "Carta rows and the booking summary line, followed by a dotted leader and tabular price." },
+      "body": { "displayName": "Body", "purpose": "Reading text, 40 to 56ch; 0.95rem on paper and in tables." },
+      "label": { "displayName": "Label", "purpose": "Nav, buttons, text links, form labels, the hero address line." }
+    },
+    "shadows": [
+      { "name": "floating-photo", "value": "0 30px 60px rgba(0,0,0,.55)", "purpose": "Only the cursor-following dish preview over the carta." },
+      { "name": "status-halo-night", "value": "0 0 0 4px rgba(95,176,126,.18)", "purpose": "Open-now dot in the visit block." },
+      { "name": "status-halo-paper", "value": "0 0 0 3px rgba(61,138,92,.2)", "purpose": "Live-times dot on the booking card." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Shared ease for every reveal, underline and state change." },
+      { "name": "hero-drift", "value": "transform 14s cubic-bezier(.2,.6,.2,1)", "purpose": "Hero photo settles from scale 1.08 to 1 on load." },
+      { "name": "reveal", "value": "opacity 1.1s, translateY(24px) to 0", "purpose": "Section content entering on scroll." },
+      { "name": "uncover", "value": "clip-path inset(12% 0) to 0 over 1.6s, image 1.12 to 1 over 1.8s", "purpose": "Photos uncovered on scroll." },
+      { "name": "story-crossfade", "value": "opacity 1s; image scale 1.04 to 1 over 6s", "purpose": "Sticky al-molde frame." },
+      { "name": "line-draw", "value": "stroke-dashoffset over 2.2s; labels fade in after 1.1s", "purpose": "Cross-section drawing in the story." },
+      { "name": "state", "value": ".3s to .5s on the shared ease", "purpose": "Hover fills, nav underline scale, chips, keys." },
+      { "name": "reduced-motion", "value": "transitions .01ms, animations off, all reveals shown, drawings complete", "purpose": "prefers-reduced-motion fallback." }
+    ],
+    "breakpoints": [
+      { "name": "single-column", "value": "900px", "purpose": "Grids collapse; story frame dropped; hero becomes full-bleed below." },
+      { "name": "compact-nav", "value": "860px", "purpose": "Section links and logo wordmark hide." },
+      { "name": "narrow", "value": "760px", "purpose": "Online-orders block stacks." }
+    ],
+    "rasterProvenance": {
+      "status": "All rasters are placeholders. Replace every one with owner-supplied photos (and confirm logo use) before the site goes public.",
+      "sources": [
+        { "files": ["images/salon-700.webp", "images/salon-1200.webp", "images/sala-600.webp", "images/mortadela-700.webp", "images/mortadela-1200.webp", "images/queso-700.webp", "images/queso-1200.webp", "images/posta-600.webp", "images/burrata-600.webp", "images/boniato-600.webp", "images/tiramisu-600.webp", "images/barra-600.webp", "images/fugazzeta-cerca-600.webp"], "origin": "Guest photos from the venue's Google listing (mirrored on corner.inc/place/pAjshmp1ebYW)." },
+        { "files": ["images/fugazzeta-640.webp", "images/fugazzeta-1000.webp", "images/fugazzeta-1800.webp"], "origin": "Guest photo from the venue's Google listing; was the hero earlier, now the last al-molde story frame." },
+        { "files": ["images/horno-700.webp", "images/horno-1200.webp", "images/palas-700.webp", "images/palas-1200.webp", "images/faina-700.webp", "images/faina-1200.webp", "images/bufala-700.webp"], "origin": "The venue's own Google posts." },
+        { "files": ["images/logo.png"], "origin": "pizzaposta.com." }
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The header Reservar: quiet outlined caps that fill with bone on hover.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Reservar</a>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;gap:.6em;border:1px solid rgba(236,229,216,.4);padding:10px 16px 10px 19px;text-decoration:none;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.86rem;color:var(--hueso,#ece5d8);background:var(--noche,#0f0d0b);transition:background .4s cubic-bezier(.22,1,.36,1),color .4s,border-color .4s}.ds-btn-outline:hover{background:var(--hueso,#ece5d8);color:var(--tinta,#16130f);border-color:var(--hueso,#ece5d8)}.ds-btn-outline:focus-visible{outline:1.5px solid var(--lampara,#d3a25a);outline-offset:4px}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "The quiet CTA on night: caps label with an arrow that slides on hover.",
+      "html": "<div class=\"ds-night\"><a class=\"ds-enlace\" href=\"#\"><span>Ver la carta</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h17M14 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div>",
+      "css": ".ds-night{background:var(--noche,#0f0d0b);padding:24px}.ds-enlace{display:inline-flex;align-items:center;gap:.7em;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;text-decoration:none;color:var(--hueso,#ece5d8)}.ds-enlace svg{width:18px;height:18px;transition:transform .5s cubic-bezier(.22,1,.36,1)}.ds-enlace:hover{color:var(--lampara,#d3a25a)}.ds-enlace:hover svg{transform:translateX(5px)}.ds-enlace:focus-visible{outline:1.5px solid var(--lampara,#d3a25a);outline-offset:4px}"
+    },
+    {
+      "name": "Confirm Button",
+      "kind": "button",
+      "refersTo": "button-confirm",
+      "description": "Full-width ink bar on paper that hands off to the live booking page.",
+      "html": "<div class=\"ds-paper\"><a class=\"ds-confirmar\" href=\"#\"><span>Confirmar en TablaVista</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h17M14 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div>",
+      "css": ".ds-paper{background:var(--papel,#f3eee4);padding:24px}.ds-confirmar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--tinta,#16130f);color:var(--papel,#f3eee4);text-decoration:none;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.98rem;transition:background .4s cubic-bezier(.22,1,.36,1)}.ds-confirmar svg{width:18px;height:18px}.ds-confirmar:hover{background:var(--plato,#22325a)}.ds-confirmar:focus-visible{outline:2px solid var(--plato,#22325a);outline-offset:4px}"
+    },
+    {
+      "name": "Booking Keys",
+      "kind": "input",
+      "refersTo": "booking-key",
+      "description": "Square condensed-numeral keys for party size, day and time; selected fills plate navy.",
+      "html": "<div class=\"ds-paper\"><div class=\"ds-keys\"><button class=\"ds-opc\">2</button><button class=\"ds-opc\" aria-pressed=\"true\">3</button><button class=\"ds-opc\">4</button><button class=\"ds-opc\">5</button></div></div>",
+      "css": ".ds-paper{background:var(--papel,#f3eee4);padding:24px}.ds-keys{display:flex;gap:6px;flex-wrap:wrap}.ds-opc{border:1px solid rgba(22,19,15,.2);background:transparent;min-width:46px;min-height:46px;padding:6px 10px;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:700;font-size:1.25rem;letter-spacing:.02em;color:var(--tinta,#16130f);cursor:pointer;transition:background .3s cubic-bezier(.22,1,.36,1),color .3s,border-color .3s}.ds-opc:hover{border-color:var(--tinta,#16130f)}.ds-opc[aria-pressed=true]{background:var(--plato,#22325a);color:var(--papel,#f3eee4);border-color:var(--plato,#22325a)}.ds-opc:focus-visible{outline:2px solid var(--plato,#22325a);outline-offset:4px}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Small pill actions on paper (see photo, add to half-and-half).",
+      "html": "<div class=\"ds-paper\"><button class=\"ds-chip\">Ver foto</button> <button class=\"ds-chip\" aria-pressed=\"true\">Mitad</button></div>",
+      "css": ".ds-paper{background:var(--papel,#f3eee4);padding:24px}.ds-chip{border:1px solid rgba(22,19,15,.25);background:transparent;padding:4px 12px;min-height:32px;font:400 .8rem var(--text,'Hanken Grotesk',system-ui,sans-serif);color:var(--tinta-2,#5b5347);border-radius:999px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}.ds-chip:hover,.ds-chip[aria-pressed=true]{background:var(--plato,#22325a);color:var(--papel,#f3eee4);border-color:var(--plato,#22325a)}.ds-chip:focus-visible{outline:2px solid var(--plato,#22325a);outline-offset:4px}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "text-link",
+      "description": "Caps section links with an amber hairline that scales in from the left.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Al molde</a><a href=\"#\">La carta</a><a href=\"#\">El bodegón</a><a href=\"#\">Visitanos</a></nav>",
+      "css": ".ds-nav{display:flex;gap:28px;background:var(--noche,#0f0d0b);padding:20px 24px}.ds-nav a{font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.86rem;text-decoration:none;color:var(--hueso-2,#bcb1a0);position:relative;padding:6px 0}.ds-nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--lampara,#d3a25a);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,1,.36,1)}.ds-nav a:hover,.ds-nav a[aria-current=true]{color:var(--hueso,#ece5d8)}.ds-nav a:hover::after,.ds-nav a[aria-current=true]::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:1.5px solid var(--lampara,#d3a25a);outline-offset:4px}"
+    },
+    {
+      "name": "Carta Paper",
+      "kind": "card",
+      "refersTo": "carta-paper",
+      "description": "The house carta: cream paper, inset navy plate-rim rule, caps dish rows with dotted leaders to prices.",
+      "html": "<div class=\"ds-papel\"><ul class=\"ds-platos\"><li class=\"ds-plato\"><div class=\"ds-fila\"><span>Fugazzeta rellena</span><i class=\"ds-puntos\"></i><span class=\"ds-precio\">24 €</span></div><p>doble mozzarella, cebolla dulce, orégano</p></li><li class=\"ds-plato\"><div class=\"ds-fila\"><span>Fainá (porción)</span><i class=\"ds-puntos\"></i><span class=\"ds-precio\">3 €</span></div><p>para poner encima de tu porción</p></li></ul></div>",
+      "css": ".ds-papel{background:var(--papel,#f3eee4);color:var(--tinta,#16130f);padding:40px;position:relative}.ds-papel::before{content:'';position:absolute;inset:10px;border:1px solid rgba(34,50,90,.35);pointer-events:none}.ds-platos{list-style:none;margin:0;padding:0}.ds-plato{padding:16px 0;border-bottom:1px dotted rgba(22,19,15,.25)}.ds-plato:last-child{border-bottom:0}.ds-fila{display:flex;align-items:baseline;gap:10px;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:1.25rem}.ds-puntos{flex:1;min-width:16px;border-bottom:2px dotted rgba(22,19,15,.55);transform:translateY(-5px)}.ds-precio{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}.ds-plato p{margin:2px 0 0;color:var(--tinta-2,#5b5347);font:400 .95rem/1.6 var(--text,'Hanken Grotesk',system-ui,sans-serif)}"
+    },
+    {
+      "name": "Menu Tabs",
+      "kind": "nav",
+      "refersTo": "menu-tab",
+      "description": "Caps tabs on paper with a 2px ink underline for the selected section.",
+      "html": "<div class=\"ds-paper\"><div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Pizzas · comen dos</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Platos</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Postres</button></div></div>",
+      "css": ".ds-paper{background:var(--papel,#f3eee4);padding:24px}.ds-tabs{display:flex;gap:28px;border-bottom:1px solid rgba(22,19,15,.2)}.ds-tab{border:0;background:none;padding:10px 0 12px;min-height:44px;font-family:var(--display,'Big Shoulders Display','Arial Narrow',sans-serif);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;color:#5f574a;position:relative;cursor:pointer}.ds-tab::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--tinta,#16130f);transform:scaleX(0);transition:transform .5s cubic-bezier(.22,1,.36,1)}.ds-tab[aria-selected=true]{color:var(--tinta,#16130f)}.ds-tab[aria-selected=true]::after{transform:scaleX(1)}.ds-tab:focus-visible{outline:2px solid var(--plato,#22325a);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Bodegón After Dark",
+    "overview": "The page is the room at night: dark wood, low lamps, a printed carta on the table. Everything sits on a near-black warm ground, text is bone rather than white, and the only warmth that is not a photograph is a single lamp-amber hairline. It is quiet and explorative; nothing shouts, nothing pulses for attention, and the guest is invited to wander (scroll story, hover a dish, drag through the room) before being asked to book.\n\nTwo materials carry the whole system. The night ground holds photography, story and navigation. The house paper (cream card with a navy plate-rim inner rule, dotted price leaders, heavy condensed caps) holds anything the house itself would print: the carta and the booking card. Type is a condensed industrial grotesque in caps for every voice the restaurant speaks in, and a plain humanist grotesque for reading.\n\nImagery is real-room photography, slightly desaturated (saturate .92, contrast 1.03) so the lamps stay amber and the shadows stay brown. Motion is slow and eased: a 14 s hero drift, 1.1 s reveals, 1.6 s clip-path uncovering, cross-fades in the sticky story frame. Every raster currently on the page is a placeholder from public sources; provenance is recorded in `.impeccable/design.json` under `extensions.rasterProvenance`, and all must be replaced by owner-supplied photos before the site goes public.",
+    "keyCharacteristics": [
+      "Warm near-black ground, bone text, one amber hairline accent.",
+      "House paper (cream, navy inner rule, dotted leaders) for the carta and the booking card only.",
+      "Condensed caps for every house voice; humanist grotesque for reading.",
+      "Square corners everywhere except small pill chips and status dots.",
+      "Flat surfaces; depth comes from photography and the paper-on-night contrast.",
+      "Slow, eased motion with a full reduced-motion fallback."
+    ],
+    "rules": [
+      { "name": "The One Lamp Rule", "body": "On the night ground, amber appears only as a hairline, a dot or a selection; if amber is filling an area, it is wrong.", "section": "colors" },
+      { "name": "The Two Materials Rule", "body": "Night carries the room; paper carries what the house prints. Navy lives on paper, amber lives on night; they do not cross.", "section": "colors" },
+      { "name": "The House Voice Rule", "body": "Anything the restaurant would paint, print or say aloud (names, dishes, prices, actions) is condensed caps; anything a guest reads at length is Hanken in sentence case.", "section": "typography" },
+      { "name": "The Paper Lies Flat Rule", "body": "Paper cards never lift; their edge is the inner navy rule 10px inside, not a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground Night and text Bone; use Bone Dim for paragraphs and Bone Ash for tertiary text.",
+      "Do use Lamp Amber only as a 1px line, a dot, a selection or a focus ring.",
+      "Do put the carta and anything printed-by-the-house on House Paper with the 10px inset navy rule and dotted leaders to prices.",
+      "Do set names, dishes, prices and actions in Big Shoulders caps, and reading text in Hanken at 18px held under 56ch.",
+      "Do keep corners square; pills only for small chips on paper.",
+      "Do desaturate photography slightly (saturate .92, contrast 1.03) and keep motion slow on the shared ease (cubic-bezier(.22,1,.36,1)) with a reduced-motion fallback.",
+      "Do show the black-and-white logo untouched, on a Paper tile."
+    ],
+    "donts": [
+      "Don't fill buttons or panels with Lamp Amber, or bring Plate Navy onto the night ground.",
+      "Don't add shadows to cards or paper; the only shadow is the floating dish preview.",
+      "Don't add painted signage lettering, bus or colectivo motifs, chrome or other porteño costume (that direction was built and rejected in review on 2026-12-01 as cheesy).",
+      "Don't use green for anything but the open/live status dots.",
+      "Don't recolour or redraw the logo."
+    ]
+  }
+}
