@@ -20,8 +20,12 @@ jobs:
 
       - name: Collect public files (never ship PRODUCT.md, .impeccable/, briefs)
         run: |
+          set -euo pipefail
           mkdir -p dist
-          cp -R index.html robots.txt sitemap.xml _headers _redirects images assets dist/ 2>/dev/null || true
+          cp -R index.html robots.txt _headers _redirects images assets dist/
+          if [ -f sitemap.xml ]; then cp sitemap.xml dist/; fi
+          # every local asset the page references must exist in dist/
+          grep -oE '/(images|assets)/[A-Za-z0-9._/-]+' index.html | sort -u | while read -r f; do test -f "dist$f" || { echo "missing $f"; exit 1; }; done
           ls -la dist
 
       - name: Deploy to Cloudflare Pages

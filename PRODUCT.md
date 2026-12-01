@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static single-file HTML/CSS/JS on Cloudflare Pages, no framework, no bundler, no npm (NexoGRX rule for every `site-*` repo, ENGINEERING-JUDGMENT.md). Reservations hand off to TablaVista at `https://admin.nexogrx.es/r/pizza-posta`, the venue's live booking page; the admin forbids iframing, so the site links to it.
+Static single-file HTML/CSS/JS on Cloudflare Pages, no framework, no bundler, no npm (NexoGRX rule for every `site-*` repo, ENGINEERING-JUDGMENT.md). Reservations hand off to TablaVista at `https://admin.nexogrx.es/r/posta`, the venue's live booking page; the admin forbids iframing, so the site links to it.
 
 ## Users
 
@@ -35,7 +35,7 @@ A porteño pizzería de barrio in Madrid. Buenos Aires-style pizza al molde: thi
 
 ## Capabilities and Constraints
 
-- Reservations: live in TablaVista (`/r/pizza-posta`). Online ordering: NOT available yet; shown as "coming soon" only, no fake cart.
+- Reservations: live in TablaVista (`/r/posta`). Online ordering: NOT available yet; shown as "coming soon" only, no fake cart.
 - Full menu and prices from the official Bodegón carta (pizzaposta.com images, Dec 2026). Allergens are not confirmed by the owner: never display allergen claims as confirmed.
 - Pitch/demo phase: site stays `noindex` until the venue approves and moves it to its own domain. Photos are a mix of the venue's own Google posts and guest photos; replace guest photos with the owner's own before going public.
 
@@ -49,8 +49,11 @@ A porteño pizzería de barrio in Madrid. Buenos Aires-style pizza al molde: thi
 
 - Guía Repsol Solete (Fast Good), recommended by Irene Escolar.
 - Google 4.6 from 2,153 reviews (Wanderlog mirror, Dec 2026).
+- Drinks: craft beers and natural wines (Guía Repsol; Time Out Madrid).
 - Press: Condé Nast Traveler (Apr 2022), Time Out Madrid (2020), Madrid Secreto, La Nación (Argentina).
 - Founder Papo Kling, porteño; the pizzas started as staff lunch in the Pum Pum bakery workshop; up to 185 pizzas a night (La Nación).
+- Opened early 2019 at C. del Amparo 81 with one long shared table (Condé Nast Traveler, Apr 2022; Madrid Secreto); queues at the door (Corner/Google reviews).
+- Google review quoted on the site: "The fugazzeta is the move - thick, cheesy, and worth the queue" (Google review, mirrored on corner.inc/place/pAjshmp1ebYW, Dec 2026).
 
 ## Open Decisions
 
