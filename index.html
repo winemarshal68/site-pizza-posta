@@ -239,9 +239,10 @@ section{padding:clamp(96px,13vw,180px) 0}
 .opc:hover{border-color:var(--tinta)}
 .opc[aria-pressed="true"]{background:var(--plato);color:var(--papel);border-color:var(--plato)}
 .opc small{display:block;font-family:var(--text);font-weight:500;font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;opacity:.75;line-height:1.1}
-.dias{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:2px}
-.dias::-webkit-scrollbar{display:none}
-.dias .opc{flex:0 0 auto;scroll-snap-align:start;line-height:1.05;min-width:62px}
+.dias{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+.dias .opc{line-height:1.05;min-width:0;padding:6px 4px}
+.dias .otra{position:relative;grid-column:span 2;display:flex;align-items:center;justify-content:center;font-size:1rem;letter-spacing:.06em;text-transform:uppercase}
+.dias .otra input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
 .dias .opc.cerrado{opacity:.45}
 .horas .opc{min-width:78px}
 .estado{margin:0;font-size:.92rem;color:var(--tinta-2)}
@@ -629,11 +630,11 @@ const UI = {
   es: { dias:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], diasL:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'], hoy:'Hoy', manana:'Mañana', pizzas:n=>n===1?'1 pizza':`${n} pizzas`, cerrado:'Cerrado', comida:'comida', cena:'cena', ultimas:'últimas', cargando:'Consultando mesas',
     vacio:'Ese día está completo. Probá otro, o', vacioLink:'pedí lista de espera', cerradoDia:'Ese día no abrimos.', error:'No pudimos consultar los horarios.', errorLink:'Reservá directo en TablaVista',
     resumen:(d,h,p)=>`${d} · ${h} · ${p} ${p===1?'persona':'personas'}`, abierto:a=>`Abierto ahora, hasta las ${a}`, abre:(d,h)=>`Cerrado. Abre ${d} a las ${h}`, hoyMin:'hoy', mananaMin:'mañana',
-    resultado:(c,p)=>`${c} ${c===1?'persona':'personas'} · <b>${p===1?'1 pizza':p+' pizzas'}</b>`, mi:'Mitad', menos:'Uno menos', mas:'Uno más', ver:'Ver foto', medio:'½', medioL:'Usar como mitad', grupo:'Más de seis: mesa para grupos', ant:'Anterior', sig:'Siguiente' },
+    resultado:(c,p)=>`${c} ${c===1?'persona':'personas'} · <b>${p===1?'1 pizza':p+' pizzas'}</b>`, mi:'Mitad', menos:'Uno menos', mas:'Uno más', ver:'Ver foto', medio:'½', medioL:'Usar como mitad', grupo:'Más de seis: mesa para grupos', ant:'Anterior', sig:'Siguiente', otra:'Otra fecha', otraL:'Elegir otra fecha' },
   en: { dias:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], diasL:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], hoy:'Today', manana:'Tmrw', pizzas:n=>n===1?'1 pizza':`${n} pizzas`, cerrado:'Closed', comida:'lunch', cena:'dinner', ultimas:'last', cargando:'Checking tables',
     vacio:'That day is full. Try another, or', vacioLink:'join the waitlist', cerradoDia:'We are closed that day.', error:'We couldn’t check the times.', errorLink:'Book directly on TablaVista',
     resumen:(d,h,p)=>`${d} · ${h} · ${p} ${p===1?'guest':'guests'}`, abierto:a=>`Open now, until ${a}`, abre:(d,h)=>`Closed. Opens ${d} at ${h}`, hoyMin:'today', mananaMin:'tomorrow',
-    resultado:(c,p)=>`${c} ${c===1?'person':'people'} · <b>${p===1?'1 pizza':p+' pizzas'}</b>`, mi:'Half', menos:'One fewer', mas:'One more', ver:'See photo', medio:'½', medioL:'Use as a half', grupo:'More than six: group table', ant:'Previous', sig:'Next' },
+    resultado:(c,p)=>`${c} ${c===1?'person':'people'} · <b>${p===1?'1 pizza':p+' pizzas'}</b>`, mi:'Half', menos:'One fewer', mas:'One more', ver:'See photo', medio:'½', medioL:'Use as a half', grupo:'More than six: group table', ant:'Previous', sig:'Next', otra:'Other date', otraL:'Choose another date' },
 };
 const ES = {};
 document.querySelectorAll('[data-i18n]').forEach(el => ES[el.dataset.i18n] ??= el.textContent);
@@ -687,6 +688,8 @@ function drawDias() {
   if (state.date && state.date < now.ymd) state.date = null;
   if (!state.date) { const d = addDays(now.ymd, now.mins < toMin('22:00') ? 0 : 1); Object.assign(state, { date: d.ymd, wd: d.wd, day: d.day, month: d.month }); }
   const box = $('#dias'); box.innerHTML = '';
+  const max = addDays(now.ymd, 119).ymd;
+  const inList = Array.from({ length: 14 }, (_, i) => addDays(now.ymd, i).ymd).includes(state.date);
   for (let i = 0; i < 14; i++) {
     const d = addDays(now.ymd, i);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'opc' + (HORARIO[d.wd] ? '' : ' cerrado');
@@ -696,6 +699,16 @@ function drawDias() {
     b.onclick = () => { Object.assign(state, { date: d.ymd, wd: d.wd, day: d.day, month: d.month, time: null }); renderDias(); renderResumen(); loadHoras(); };
     box.appendChild(b);
   }
+  // any later date: a native calendar under a quiet label
+  const otra = document.createElement('label'); otra.className = 'opc otra';
+  otra.setAttribute('aria-pressed', String(!inList));
+  otra.innerHTML = `<span>${inList ? t().otra : `${t().dias[state.wd]} ${state.day}/${state.month}`}</span><input type="date" min="${now.ymd}" max="${max}" value="${state.date}" aria-label="${t().otraL}">`;
+  otra.querySelector('input').onchange = e => {
+    const v = e.target.value; if (!v || v < now.ymd || v > max) return;
+    const [y, m, dd] = v.split('-').map(Number); const wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay();
+    Object.assign(state, { date: v, wd, day: dd, month: m, time: null }); renderDias(); renderResumen(); loadHoras();
+  };
+  box.appendChild(otra);
 }
 async function loadHoras() {
   const box = $('#horas'); const req = ++state.req;
