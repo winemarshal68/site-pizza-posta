@@ -5,9 +5,11 @@ on:
     branches: [main]
 
 env:
+  # Pitch (2026-12-02): pizza-posta-demo, the demo copy with a demo till, so web, QR and till share one carta.
+  # At signing switch back to "pizza-posta" (here, functions/api/disponibilidad.js SLUG and index.html).
   # ONE CARTA, EVERY SURFACE (Marshal, 2026-12-01): the venue's TablaVista slug (= Restaurant.slug, the
   # api-menu slug). The deploy goes RED unless the live carta answers.
-  TABLAVISTA_SLUG: "pizza-posta"
+  TABLAVISTA_SLUG: "pizza-posta-demo"
 
 jobs:
   deploy:
